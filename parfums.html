@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TWINS FRAGRANCE - Luxury Perfumes | Premium Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f4e5a1;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --light: #ffffff;
+            --gray: #888888;
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4e5a1 50%, #d4af37 100%);
+            --gradient-luxury: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-rose: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --shadow-gold: 0 10px 40px rgba(212, 175, 55, 0.3);
+            --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== EPIC INTRO ANIMATION ===== */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            animation: fadeOutIntro 1.5s ease-in-out 5s forwards;
+        }
+
+        .intro-content {
+            text-align: center;
+            position: relative;
+        }
+
+        .intro-particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .intro-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            letter-spacing: 12px;
+            animation: logoReveal 2.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.5);
+        }
+
+        .intro-tagline {
+            font-size: 1.3rem;
+            color: #ccc;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            animation: slideUp 1.5s ease-out 0.8s both;
+            font-weight: 300;
+        }
+
+        .intro-line {
+            width: 200px;
+            height: 3px;
+            background: var(--gradient-gold);
+            margin: 0 auto 3rem;
+            animation: expandLine 2s ease-out 1.2s both;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .intro-cta {
+            padding: 18px 50px;
+            background: transparent;
+            border: 3px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: fadeIn 1s ease-out 2.5s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .intro-cta:hover::before {
+            left: 0;
+        }
+
+        .intro-cta:hover {
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        @keyframes fadeOutIntro {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: translateY(-80px) scale(0.5); letter-spacing: 30px; }
+            100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 12px; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes expandLine {
+            from { width: 0; opacity: 0; }
+            to { width: 200px; opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-100px) scale(1.5); opacity: 1; }
+        }
+
+        /* ===== STICKY HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 60px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 50px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-gold);
+            transition: width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: var(--gradient-gold);
+            color: var(--dark);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=1920&h=1080&fit=crop') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            animation: heroGlow 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 2s ease-out;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 8px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ddd;
+            margin-bottom: 50px;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 20px 60px;
+            background: var(--gradient-gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: var(--shadow-gold);
+            font-size: 1.1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(80px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .products, .decant {
+            padding: 120px 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 20px;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 80px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* ===== CATEGORY HEADERS ===== */
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .category-title.men {
+            background: var(--gradient-luxury);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-title.women {
+            background: var(--gradient-rose);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-title.unisex {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-bottom: 100px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .product-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-card), 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--light);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card .description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 14px 35px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        /* ===== DECANT SECTION ===== */
+        .decant {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, rgba(10, 10, 10, 0) 100%);
+        }
+
+        .decant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .decant-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .decant-card::before {
+            content: '10ml';
+            position: absolute;
+            top: 18px;
+            right: -35px;
+            background: var(--gradient-gold);
+            color: var(--dark);
+            padding: 6px 45px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .decant-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-card), 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .decant-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .decant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .decant-card:hover .decant-image img {
+            transform: scale(1.2);
+        }
+
+        .decant-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+            color: var(--light);
+            font-weight: 700;
+        }
+
+        .decant-card .decant-size {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .decant-card .decant-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        /* ===== CART MODAL ===== */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            z-index: 20000;
+            transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+            box-shadow: -20px 0 80px rgba(0, 0, 0, 0.8);
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 35px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        .close-cart {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .close-cart:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .cart-items {
+            padding: 25px 35px;
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 18px;
+            padding: 18px;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .cart-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item h4 {
+            color: var(--light);
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        .cart-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .cart-item .cart-item-price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .remove-item {
+            background: transparent;
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            padding: 6px 12px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .remove-item:hover {
+            background: #ff4444;
+            color: white;
+        }
+
+        .cart-footer {
+            padding: 35px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            position: sticky;
+            bottom: 0;
+            background: #0a0a0a;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .cart-total h3 {
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        .cart-total .total-price {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-cart-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--darker);
+            padding: 80px 60px 40px;
+            border-top: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray);
+            text-decoration: none;
+            line-height: 2.2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .intro-logo {
+                font-size: 3rem;
+                letter-spacing: 6px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+                letter-spacing: 4px;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            header {
+                padding: 20px 30px;
+            }
+
+            .products, .decant {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                font-size: 2.8rem;
+            }
+
+            .category-title {
+                font-size: 2.2rem;
+            }
+
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- EPIC INTRO OVERLAY -->
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-particles">
+                <!-- Particles will be generated by JS -->
+            </div>
+            <div class="intro-logo">TWINS FRAGRANCE</div>
+            <div class="intro-line"></div>
+            <div class="intro-tagline">Luxury Perfumes & Premium Essence</div>
+            <button class="intro-cta" onclick="closeIntro()">Discover Collection</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <div class="logo">TWINS FRAGRANCE</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#complete">Complete</a></li>
+                <li><a href="#decant">Decant 10ml</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>TWINS FRAGRANCE</h1>
+            <p>Experience the Art of Luxury Perfumery</p>
+            <a href="#complete" class="btn-primary">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- COMPLETE PERFUMES SECTION -->
+    <section class="products" id="complete">
+        <h2 class="section-title fade-in">Complete Collection</h2>
+        <p class="section-subtitle fade-in">Original Full Size Perfumes (75ml - 100ml)</p>
+        
+        <!-- MEN'S COMPLETE -->
+        <div id="men-complete">
+            <h3 class="category-title men fade-in">🔥 Men's Collection</h3>
+            <div class="products-grid">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=600&fit=crop" alt="SAUVAGE EDP">
+                    </div>
+                    <h3>SAUVAGE EDP</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 299</p>
+                    <button class="btn-secondary" onclick="addToCart('SAUVAGE EDP', '100ml Complete', 299, 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=600&fit=crop" alt="BLEU DE CHANNEL">
+                    </div>
+                    <h3>BLEU DE CHANNEL</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 399</p>
+                    <button class="btn-secondary" onclick="addToCart('BLEU DE CHANNEL', '100ml Complete', 399, 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=600&fit=crop" alt="ACQUA DI GIO">
+                    </div>
+                    <h3>ACQUA DI GIO</h3>
+                    <p class="description">Eau de Toilette - 100ml</p>
+                    <p class="price">MAD 349</p>
+                    <button class="btn-secondary" onclick="addToCart('ACQUA DI GIO', '100ml Complete', 349, 'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=600&fit=crop" alt="1 MILLION">
+                    </div>
+                    <h3>1 MILLION</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 449</p>
+                    <button class="btn-secondary" onclick="addToCart('1 MILLION', '100ml Complete', 449, 'https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600&h=600&fit=crop" alt="VERSACE EROS">
+                    </div>
+                    <h3>VERSACE EROS</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 379</p>
+                    <button class="btn-secondary" onclick="addToCart('VERSACE EROS', '100ml Complete', 379, 'https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600&h=600&fit=crop" alt="STRONGER WITH YOU">
+                    </div>
+                    <h3>STRONGER WITH YOU</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 429</p>
+                    <button class="btn-secondary" onclick="addToCart('STRONGER WITH YOU', '100ml Complete', 429, 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WOMEN'S COMPLETE -->
+        <div id="women-complete" style="margin-top:120px;">
+            <h3 class="category-title women fade-in">💖 Women's Collection</h3>
+            <div class="products-grid">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=600&fit=crop" alt="LA VIE EST BELLE">
+                    </div>
+                    <h3>LA VIE EST BELLE</h3>
+                    <p class="description">Eau de Parfum - 75ml</p>
+                    <p class="price">MAD 499</p>
+                    <button class="btn-secondary" onclick="addToCart('LA VIE EST BELLE', '75ml Complete', 499, 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=600&fit=crop" alt="MISS DIOR">
+                    </div>
+                    <h3>MISS DIOR</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 549</p>
+                    <button class="btn-secondary" onclick="addToCart('MISS DIOR', '100ml Complete', 549, 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1629198688000-71a92e87b794?w=600&h=600&fit=crop" alt="GOOD GIRL">
+                    </div>
+                    <h3>GOOD GIRL</h3>
+                    <p class="description">Eau de Parfum - 80ml</p>
+                    <p class="price">MAD 519</p>
+                    <button class="btn-secondary" onclick="addToCart('GOOD GIRL', '80ml Complete', 519, 'https://images.unsplash.com/photo-1629198688000-71a92e87b794?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNISEX COMPLETE -->
+        <div id="unisex-complete" style="margin-top:120px;">
+            <h3 class="category-title unisex fade-in">✨ Unisex Collection</h3>
+            <div class="products-grid">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=600&h=600&fit=crop" alt="TESTEUR ORIGINAL">
+                    </div>
+                    <h3>TESTEUR ORIGINAL</h3>
+                    <p class="description">Original Tester - 100ml</p>
+                    <p class="price">MAD 2000</p>
+                    <button class="btn-secondary" onclick="addToCart('TESTEUR ORIGINAL', '100ml Complete', 2000, 'https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1585124449485-941e58f276cd?w=600&h=600&fit=crop" alt="BAUDRART">
+                    </div>
+                    <h3>BAUDRART</h3>
+                    <p class="description">Eau de Parfum - 100ml</p>
+                    <p class="price">MAD 389</p>
+                    <button class="btn-secondary" onclick="addToCart('BAUDRART', '100ml Complete', 389, 'https://images.unsplash.com/photo-1585124449485-941e58f276cd?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=600&h=600&fit=crop" alt="INVICTUS">
+                    </div>
+                    <h3>INVICTUS</h3>
+                    <p class="description">Eau de Toilette - 100ml</p>
+                    <p class="price">MAD 359</p>
+                    <button class="btn-secondary" onclick="addToCart('INVICTUS', '100ml Complete', 359, 'https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DECANT SECTION -->
+    <section class="decant" id="decant">
+        <h2 class="section-title fade-in">Decant Collection</h2>
+        <p class="section-subtitle fade-in">Premium 10ml Sample Sizes - Try Before You Buy</p>
+        
+        <!-- MEN'S DECANT -->
+        <div id="men-decant">
+            <h3 class="category-title men fade-in">🔥 Men's Decant 10ml</h3>
+            <div class="decant-grid">
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=600&fit=crop" alt="SAUVAGE EDP">
+                    </div>
+                    <h3>SAUVAGE EDP</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 49</p>
+                    <button class="btn-secondary" onclick="addToCart('SAUVAGE EDP', '10ml Decant', 49, 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=600&fit=crop" alt="BLEU DE CHANNEL">
+                    </div>
+                    <h3>BLEU DE CHANNEL</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 65</p>
+                    <button class="btn-secondary" onclick="addToCart('BLEU DE CHANNEL', '10ml Decant', 65, 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=600&fit=crop" alt="ACQUA DI GIO">
+                    </div>
+                    <h3>ACQUA DI GIO</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 55</p>
+                    <button class="btn-secondary" onclick="addToCart('ACQUA DI GIO', '10ml Decant', 55, 'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=600&fit=crop" alt="1 MILLION">
+                    </div>
+                    <h3>1 MILLION</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 75</p>
+                    <button class="btn-secondary" onclick="addToCart('1 MILLION', '10ml Decant', 75, 'https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600&h=600&fit=crop" alt="VERSACE EROS">
+                    </div>
+                    <h3>VERSACE EROS</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 59</p>
+                    <button class="btn-secondary" onclick="addToCart('VERSACE EROS', '10ml Decant', 59, 'https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600&h=600&fit=crop" alt="STRONGER WITH YOU">
+                    </div>
+                    <h3>STRONGER WITH YOU</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 69</p>
+                    <button class="btn-secondary" onclick="addToCart('STRONGER WITH YOU', '10ml Decant', 69, 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WOMEN'S DECANT -->
+        <div id="women-decant" style="margin-top:100px;">
+            <h3 class="category-title women fade-in">💖 Women's Decant 10ml</h3>
+            <div class="decant-grid">
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=600&fit=crop" alt="LA VIE EST BELLE">
+                    </div>
+                    <h3>LA VIE EST BELLE</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 85</p>
+                    <button class="btn-secondary" onclick="addToCart('LA VIE EST BELLE', '10ml Decant', 85, 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=600&fit=crop" alt="MISS DIOR">
+                    </div>
+                    <h3>MISS DIOR</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 95</p>
+                    <button class="btn-secondary" onclick="addToCart('MISS DIOR', '10ml Decant', 95, 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1629198688000-71a92e87b794?w=600&h=600&fit=crop" alt="GOOD GIRL">
+                    </div>
+                    <h3>GOOD GIRL</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 89</p>
+                    <button class="btn-secondary" onclick="addToCart('GOOD GIRL', '10ml Decant', 89, 'https://images.unsplash.com/photo-1629198688000-71a92e87b794?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNISEX DECANT -->
+        <div id="unisex-decant" style="margin-top:100px;">
+            <h3 class="category-title unisex fade-in">✨ Unisex Decant 10ml</h3>
+            <div class="decant-grid">
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1585124449485-941e58f276cd?w=600&h=600&fit=crop" alt="BAUDRART">
+                    </div>
+                    <h3>BAUDRART</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 63</p>
+                    <button class="btn-secondary" onclick="addToCart('BAUDRART', '10ml Decant', 63, 'https://images.unsplash.com/photo-1585124449485-941e58f276cd?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+                <div class="decant-card fade-in">
+                    <div class="decant-image">
+                        <img src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=600&h=600&fit=crop" alt="INVICTUS">
+                    </div>
+                    <h3>INVICTUS</h3>
+                    <p class="decant-size">10ml Decant Sample</p>
+                    <p class="decant-price">MAD 57</p>
+                    <button class="btn-secondary" onclick="addToCart('INVICTUS', '10ml Decant', 57, 'https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=600&h=600&fit=crop')">Add to Shop</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart" id="emptyCart">
+                <div class="empty-cart-icon">🛍️</div>
+                <p>Your cart is empty</p>
+                <p style="font-size:0.9rem;margin-top:12px;">Add some luxury perfumes!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <h3>Total:</h3>
+                <div class="total-price" id="totalPrice">MAD 0</div>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TWINS FRAGRANCE</h3>
+                <p>Your premium destination for luxury perfumes and exclusive fragrances.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#complete">Complete Collection</a></p>
+                <p><a href="#decant">Decant 10ml</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: contact@twinfragrance.shop</p>
+                <p>Phone: +212 XXX XXX XXX</p>
+                <p>Location: Morocco</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 TWINS FRAGRANCE. All Rights Reserved. | Premium Luxury Perfumes</p>
+        </div>
+    </footer>
+
+    <script>
+        // Shopping Cart System
+        let cart = [];
+
+        function addToCart(name, size, price, image) {
+            const existingItem = cart.find(item => item.name === name && item.size === size);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    size: size,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛍️</div>
+                        <p>Your cart is empty</p>
+                        <p style="font-size:0.9rem;margin-top:12px;">Add some luxury perfumes!</p>
+                    </div>
+                `;
+                totalPrice.textContent = 'MAD 0';
+                return;
+            }
+            
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.size}</p>
+                        <p class="cart-item-price">MAD ${item.price} x ${item.quantity}</p>
+                        <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalPrice.textContent = `MAD ${total}`;
+        }
+
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let message = '🛍️ Order Summary:\n\n';
+            
+            cart.forEach(item => {
+                message += `${item.name} (${item.size}) x${item.quantity} - MAD ${item.price * item.quantity}\n`;
+            });
+            
+            message += `\n💰 Total: MAD ${total}`;
+            message += '\n\nProceed to payment?';
+            
+            if (confirm(message)) {
+                alert('✅ Thank you for your order! We will contact you soon.');
+                cart = [];
+                updateCart();
+                toggleCart();
+            }
+        }
+
+        // Close intro overlay
+        function closeIntro() {
+            const intro = document.getElementById('intro-overlay');
+            intro.style.opacity = '0';
+            intro.style.visibility = 'hidden';
+            setTimeout(() => {
+                intro.style.display = 'none';
+            }, 1500);
+        }
+
+        // Auto-close intro after 6 seconds
+        setTimeout(() => {
+            closeIntro();
+        }, 6000);
+
+        // Generate intro particles
+        function createParticles() {
+            const container = document.querySelector('.intro-particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
